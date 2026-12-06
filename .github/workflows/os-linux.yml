@@ -15,10 +15,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: install package dependencies cached
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.3
         with:
           packages: build-essential libtiff-dev libpng-dev libgif-dev libfreetype6-dev libjpeg-dev aspell
-          version: 1.2
+          version: os-linux
       - name: Set up perl
         uses: shogo82148/actions-setup-perl@v1.41.1
         with:

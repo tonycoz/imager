@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: install package dependencies cached
-        uses: awalsh128/cache-apt-pkgs-action@v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.3
         with:
           packages: build-essential libtiff-dev libpng-dev libgif-dev libfreetype6-dev libjpeg-dev aspell clang-tidy-22 libclang-22-dev bear
           version: tidy
