@@ -220,6 +220,13 @@ image.
 
 =item *
 
+C<filelimits> - when a true value enforce file limit checks on image
+creation.  Used when creating a new image from scratch, *not* when
+reading a file (which should always enforce file limits).  Default:
+false.
+
+=item *
+
 C<maxcolors> - previously the maximum number of colors in a paletted
 image, this is now ignored and paletted images always have a 256 color
 palette allocated.

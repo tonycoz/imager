@@ -13,6 +13,12 @@ Imager release history.  Older releases can be found in Changes.old
  - add extra logging to file limit checks
  - document the new file limit image creation APIs in APIRef
 
+ - supplying an unknown bits value (not 8, 16, double) when creating
+   an image now produces a deprecation warning.
+
+ - setting C<filelimits> to 1 when creating a new image now checks the
+   image file limits before creation.
+
  - BMP/PNM/TGA/JPEG:
    - only succeed reading page zero.  Previously these would ignore
      the "page" parameter.

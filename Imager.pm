@@ -8,7 +8,7 @@ use Imager::Color::Float;
 use Imager::Font;
 use Imager::TrimColorList;
 use POSIX qw(INT_MIN INT_MAX);
-use if $] >= 5.014, "warnings::register" => qw(tagcodes channelmask);
+use if $] >= 5.014, "warnings::register" => qw(tagcodes channelmask 8bit);
 
 our $ERRSTR;
 our $_out_of_memory;
@@ -1046,19 +1046,50 @@ sub img_set {
     }
   }
 
-  if ($hsh{type} eq 'paletted' || $hsh{type} eq 'pseudo') {
-    $self->{IMG} = i_img_pal_new($hsh{xsize}, $hsh{ysize}, $hsh{channels},
-                                 256);
-  }
-  elsif ($hsh{bits} eq 'double') {
-    $self->{IMG} = i_img_double_new($hsh{xsize}, $hsh{ysize}, $hsh{channels});
-  }
-  elsif ($hsh{bits} == 16) {
-    $self->{IMG} = i_img_16_new($hsh{xsize}, $hsh{ysize}, $hsh{channels});
+  if ($hsh{filelimits}) {
+    if ($hsh{type} eq 'paletted' || $hsh{type} eq 'pseudo') {
+      if ($hsh{bits} != 8) {
+        $self->_set_error("new: bits must be 8 for non-direct images");
+        return;
+      }
+      $self->{IMG} = i_img_pal_file_new($hsh{xsize}, $hsh{ysize}, $hsh{channels});
+    }
+    elsif ($hsh{type} ne "direct") {
+    }
+    elsif ($hsh{bits} eq 'double') {
+      $self->{IMG} = i_img_double_file_new($hsh{xsize}, $hsh{ysize}, $hsh{channels});
+    }
+    elsif ($hsh{bits} == 16) {
+      $self->{IMG} = i_img_16_file_new($hsh{xsize}, $hsh{ysize}, $hsh{channels});
+    }
+    elsif ($hsh{bits} == 8) {
+      $self->{IMG}= i_img_8_file_new($hsh{'xsize'}, $hsh{'ysize'},
+                                $hsh{'channels'});
+    }
+    else {
+      $self->_set_error("new: unknown value for bits '$hsh{bits}'");
+      return;
+    }
   }
   else {
-    $self->{IMG}= i_img_8_new($hsh{'xsize'}, $hsh{'ysize'},
-			      $hsh{'channels'});
+    if ($hsh{type} eq 'paletted' || $hsh{type} eq 'pseudo') {
+      warnings::warnif("Imager::8bit", "new: bits $hsh{bits} != 8 ignored for paletted images deprecated")
+        if $hsh{bits} != 8 && $] >= 5.014;
+      $self->{IMG} = i_img_pal_new($hsh{xsize}, $hsh{ysize}, $hsh{channels},
+                                   256);
+    }
+    elsif ($hsh{bits} eq 'double') {
+      $self->{IMG} = i_img_double_new($hsh{xsize}, $hsh{ysize}, $hsh{channels});
+    }
+    elsif ($hsh{bits} == 16) {
+      $self->{IMG} = i_img_16_new($hsh{xsize}, $hsh{ysize}, $hsh{channels});
+    }
+    else {
+      warnings::warnif("Imager::8bit", "new: unknown bits defaulting to 8 deprecated")
+        if $hsh{bits} != 8 && $] >= 5.014;
+      $self->{IMG}= i_img_8_new($hsh{'xsize'}, $hsh{'ysize'},
+                                $hsh{'channels'});
+    }
   }
 
   unless ($self->{IMG}) {

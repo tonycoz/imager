@@ -2101,9 +2101,9 @@ value you would pass to read(), read_multi(), write() or write_multi()
 then Imager will attempt to load that module if it has no other way to
 read or write that format.
 
-For example, if you create a module Imager::File::GIF and the user has
-built Imager without it's normal GIF support then an attempt to read a
-GIF image will attempt to load Imager::File::GIF.
+For example, if you create a module C<Imager::File::MYFORMAT> then an
+attempt to read a MYFORMAT image will attempt to load
+C<Imager::File::MYFORMAT>.
 
 If your module can only handle reading then you can name your module
 C<Imager::File::>I<your-format-name>C<Reader> and Imager will attempt
@@ -2112,6 +2112,17 @@ to autoload it.
 If your module can only handle writing then you can name your module 
 C<Imager::File::>I<your-format-name>C<Writer> and Imager will attempt
 to autoload it.
+
+If you write your file reader in C or C++ you can use
+i_img_8_file_new(), i_img_16_file_new(), i_img_double_file_new() or
+i_img_pal_file_new() to check file limits before actually creating the
+image.  These functions return NULL if the limit check fails, and
+saves translating the limits into a call to
+i_int_check_image_file_limits().
+
+If you write your file reader in Perl, you can supply C<filelimits =>
+1> to the new() method to enforce file limit checks on creation of
+the image.
 
 =head1 PRELOADING FILE MODULES
 

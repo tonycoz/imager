@@ -1236,6 +1236,39 @@ SKIP:
   is(scalar @warn, 0, "setmask with warning disabled doesn't warn");
 }
 
+SKIP:
+{
+  skip "No detailed warning registration before 5.014", 1
+    if $] < 5.014;
+  # warnings should be enabled
+  my @warn;
+  local $SIG{__WARN__} = sub { push @warn, "@_"; };
+  my $im = Imager->new(xsize => 1, ysize => 1, bits => 8);
+  is(scalar @warn, 0, "should not warn with 8 bits");
+  $im = Imager->new(xsize => 1, ysize => 1, bits => 16);
+  is(scalar @warn, 0, "should not warn with 8 bits");
+  $im = Imager->new(xsize => 1, ysize => 1, bits => "double");
+  is(scalar @warn, 0, "should not warn with 8 bits");
+  $im = Imager->new(xsize => 1, ysize => 1, bits => 9);
+  isnt(scalar @warn, 0, "should warn with 9 bits");
+}
+
+{
+  Imager->set_file_limits(reset => 1, width => 10);
+  for my $bits (qw(8 16 double)) {
+    ok(Imager->new(xsize => 11, ysize => 10, bits => $bits), "normal $bits creation")
+      or diag(Imager->errstr);
+    ok(Imager->new(xsize => 10, ysize => 10, bits => $bits, filelimits => 1),
+       "filelimits $bits creation within limits")
+      or diag(Imager->errstr);
+    $Imager::ERRSTR = "";
+    ok(!Imager->new(xsize => 11, ysize => 10, bits => $bits, filelimits => 1),
+       "filelimits $bits creation outside limits");
+    like(Imager->errstr, qr/image width of 11/, "check message");
+  }
+  Imager->set_file_limits(reset => 1);
+}
+
 {
   my @tests =
     (

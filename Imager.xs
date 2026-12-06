@@ -3642,11 +3642,10 @@ i_ppix(im, x, y, cl)
         Imager::Color cl
 
 Imager::ImgRaw
-i_img_pal_new(x, y, channels, maxpal)
-	i_img_dim x
-        i_img_dim y
-        int     channels
-	int	maxpal
+i_img_pal_new(i_img_dim x, i_img_dim y, int channels, int maxpal)
+
+Imager::ImgRaw
+i_img_pal_file_new(i_img_dim x, i_img_dim y, int channels)
 
 Imager::ImgRaw
 i_img_to_pal(src, quant_hv)
@@ -4323,26 +4322,26 @@ i_glinf(im, l, r, y)
         }
 
 Imager::ImgRaw
-i_img_8_new(xsize, ysize, channels)
-        i_img_dim xsize
-        i_img_dim ysize
-        int channels
+i_img_8_new(i_img_dim xsize, i_img_dim ysize, int channels)
 
 Imager::ImgRaw
-i_img_16_new(xsize, ysize, channels)
-        i_img_dim xsize
-        i_img_dim ysize
-        int channels
+i_img_16_new(i_img_dim xsize, i_img_dim ysize, int channels)
+
+Imager::ImgRaw
+i_img_8_file_new(i_img_dim xsize, i_img_dim ysize, int channels)
+
+Imager::ImgRaw
+i_img_16_file_new(i_img_dim xsize, i_img_dim ysize, int channels)
 
 Imager::ImgRaw
 i_img_to_rgb16(im)
        Imager::ImgRaw im
 
 Imager::ImgRaw
-i_img_double_new(xsize, ysize, channels)
-        i_img_dim xsize
-        i_img_dim ysize
-        int channels
+i_img_double_new(i_img_dim xsize, i_img_dim ysize, int channels)
+
+Imager::ImgRaw
+i_img_double_file_new(i_img_dim xsize, i_img_dim ysize, int channels)
 
 Imager::ImgRaw
 i_img_to_drgb(im)
