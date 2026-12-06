@@ -28,9 +28,9 @@ jobs:
         run: perl -V
       - name: setup perl-check
         run: |
-          wget https://github.com/tonycoz/perl-check/archive/refs/tags/v1.0.0.tar.gz
-          tar xzf v1.0.0.tar.gz
-          cd perl-check-1.0.0
+          wget https://github.com/tonycoz/perl-check/archive/refs/tags/v1.0.1.tar.gz
+          tar xzf v1.0.1.tar.gz
+          cd perl-check-1.0.1
           cmake -B build -DCMAKE_PREFIX_PATH=/usr/lib/llvm-22
           cmake --build build -v
           echo "PERL_CHECK=$(pwd)/build/libperl-check.so" >>$GITHUB_ENV
