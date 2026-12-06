@@ -24,4 +24,4 @@ i_writesgi_wiol(ig, im)
 	Imager::ImgRaw im
 
 BOOT:
-	PERL_INITIALIZE_IMAGER_CALLBACKS;
+        PERL_INITIALIZE_IMAGER_CALLBACKS_NAME("Imager::File::SGI");

@@ -134,4 +134,4 @@ i_writecur_multi_wiol(ig, ...)
         RETVAL
 
 BOOT:
-	PERL_INITIALIZE_IMAGER_CALLBACKS;
+        PERL_INITIALIZE_IMAGER_CALLBACKS_NAME("Imager::File::ICO");

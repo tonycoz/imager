@@ -3,7 +3,7 @@ use 5.006;
 use strict;
 use File::Spec;
 
-our $VERSION = "1.004";
+our $VERSION = "1.005";
 
 =head1 NAME
 
@@ -60,7 +60,7 @@ sub inline_config {
 #include "imperl.h"
 DEFINE_IMAGER_CALLBACKS;
 CODE
-     BOOT => 'PERL_INITIALIZE_IMAGER_CALLBACKS;',
+     BOOT => 'PERL_INITIALIZE_IMAGER_CALLBACKS_NAME("Inline::C");',
      FILTERS => \&_inline_filter,
     };
 }
