@@ -91,8 +91,11 @@ X<im_img_8_new API>X<i_img_8_new API>
 =synopsis i_img *img = im_img_8_new(aIMCTX, width, height, channels);
 =synopsis i_img *img = i_img_8_new(width, height, channels);
 
-Creates a new image object I<x> pixels wide, and I<y> pixels high with
-I<ch> channels.
+Creates a new 8-bit per sample image object I<x> pixels wide, and I<y>
+pixels high with I<ch> channels.
+
+Returns NULL on failure, typically due to running out of memory
+allocating the image surface.
 
 =cut
 */

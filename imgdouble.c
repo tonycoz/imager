@@ -105,6 +105,9 @@ Creates a new double per sample image.
 
 Also callable as C<i_img_double_new(width, height, channels)>.
 
+Returns NULL on failure, typically due to running out of memory
+allocating the image surface.
+
 =cut
 */
 i_img *

@@ -91,12 +91,46 @@ i_io_munmap(io_glue *ig) {
   return ig->vtbl->munmapcb ? ig->vtbl->munmapcb(ig) : 0;
 }
 
+/*
+=item im_img_8_file_new(ctx, x, y, ch)
+X<im_img_8_file_new API>X<i_img_8_file_new API>
+=category File Image creation/destruction
+=synopsis i_img *img = im_img_8_file_new(aIMCTX, width, height, channels);
+=synopsis i_img *img = i_img_8_file_new(width, height, channels);
+
+Creates a new 8-bit per sample image object I<x> pixels wide, and I<y>
+pixels high with I<ch> channels if and only if that image is within
+the image file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+=cut
+*/
+
 static inline i_img *
 im_img_8_file_new(pIMCTX, i_img_dim x, i_img_dim y, int ch) {
   if (!im_int_check_image_file_limits(my_im_ctx, x, y, ch, 1))
     return NULL;
   return im_img_8_new(my_im_ctx, x, y, ch);
 }
+
+/*
+=item im_img_16_file_new(ctx, x, y, ch)
+X<im_img_16_file_new API>X<i_img_16_file_new API>
+=category File Image creation/destruction
+=synopsis i_img *img = im_img_16_file_new(aIMCTX, width, height, channels);
+=synopsis i_img *img = i_img_16_file_new(width, height, channels);
+
+Creates a new 16-bit per sample image object I<x> pixels wide, and
+I<y> pixels high with I<ch> channels if and only if that image is
+within the image file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+=cut
+*/
 
 static inline i_img *
 im_img_16_file_new(pIMCTX, i_img_dim x, i_img_dim y, int ch) {
@@ -105,12 +139,46 @@ im_img_16_file_new(pIMCTX, i_img_dim x, i_img_dim y, int ch) {
   return im_img_16_new(my_im_ctx, x, y, ch);
 }
 
+/*
+=item im_img_double_file_new(ctx, x, y, ch)
+X<im_img_double_file_new API>X<i_img_16_file_new API>
+=category File Image creation/destruction
+=synopsis i_img *img = im_img_double_file_new(aIMCTX, width, height, channels);
+=synopsis i_img *img = i_img_double_file_new(width, height, channels);
+
+Creates a new double per sample image object I<x> pixels wide, and
+I<y> pixels high with I<ch> channels if and only if that image is
+within the image file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+=cut
+*/
+
 static inline i_img *
 im_img_double_file_new(pIMCTX, i_img_dim x, i_img_dim y, int ch) {
   if (!im_int_check_image_file_limits(my_im_ctx, x, y, ch, sizeof(double)))
     return NULL;
   return im_img_double_new(my_im_ctx, x, y, ch);
 }
+
+/*
+=item im_img_pal_file_new(ctx, x, y, ch)
+X<im_img_pal_file_new API>X<i_img_pal_file_new API>
+=category File Image creation/destruction
+=synopsis i_img *img = im_img_pal_file_new(aIMCTX, width, height, channels);
+=synopsis i_img *img = i_img_pal_file_new(width, height, channels);
+
+Creates a new paletted image object I<x> pixels wide, and I<y> pixels
+high with I<ch> channels if and only if that image is within the image
+file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+=cut
+*/
 
 static inline i_img *
 im_img_pal_file_new(pIMCTX, i_img_dim x, i_img_dim y, int ch) {

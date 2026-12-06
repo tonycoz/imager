@@ -161,7 +161,10 @@ X<im_img_16_new API>X<i_img_16_new API>
 
 Create a new 16-bit/sample image.
 
-Returns the image on success, or NULL on failure.
+Returns the image on success.
+
+Returns NULL on failure, typically due to running out of memory
+allocating the image surface.
 
 Also callable as C<i_img_16_new(x, y, ch)>
 

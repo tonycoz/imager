@@ -62,6 +62,16 @@ Imager::APIRef - Imager's C API - reference.
   i_push_errorf(errno, "Cannot open file %s: %d", filename, errno);
   im_push_errorf(aIMCTX, errno, "Cannot open file %s: %d", filename, errno);
 
+  # File Image creation/destruction
+  i_img *img = im_img_8_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_8_file_new(width, height, channels);
+  i_img *img = im_img_16_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_16_file_new(width, height, channels);
+  i_img *img = im_img_double_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_double_file_new(width, height, channels);
+  i_img *img = im_img_pal_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_pal_file_new(width, height, channels);
+
   # Files
   im_set_image_file_limits(aIMCTX, 500, 500, 1000000);
   i_set_image_file_limits(500, 500, 1000000);
@@ -1123,6 +1133,81 @@ From: File error.c
 
 =back
 
+=head2 File Image creation/destruction
+
+=over
+
+=item im_img_16_file_new(ctx, x, y, ch)
+X<im_img_16_file_new API>X<i_img_16_file_new API>
+
+  i_img *img = im_img_16_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_16_file_new(width, height, channels);
+
+Creates a new 16-bit per sample image object I<x> pixels wide, and
+I<y> pixels high with I<ch> channels if and only if that image is
+within the image file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+
+=for comment
+From: File iminline.h
+
+=item im_img_8_file_new(ctx, x, y, ch)
+X<im_img_8_file_new API>X<i_img_8_file_new API>
+
+  i_img *img = im_img_8_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_8_file_new(width, height, channels);
+
+Creates a new 8-bit per sample image object I<x> pixels wide, and I<y>
+pixels high with I<ch> channels if and only if that image is within
+the image file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+
+=for comment
+From: File iminline.h
+
+=item im_img_double_file_new(ctx, x, y, ch)
+X<im_img_double_file_new API>X<i_img_16_file_new API>
+
+  i_img *img = im_img_double_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_double_file_new(width, height, channels);
+
+Creates a new double per sample image object I<x> pixels wide, and
+I<y> pixels high with I<ch> channels if and only if that image is
+within the image file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+
+=for comment
+From: File iminline.h
+
+=item im_img_pal_file_new(ctx, x, y, ch)
+X<im_img_pal_file_new API>X<i_img_pal_file_new API>
+
+  i_img *img = im_img_pal_file_new(aIMCTX, width, height, channels);
+  i_img *img = i_img_pal_file_new(width, height, channels);
+
+Creates a new paletted image object I<x> pixels wide, and I<y> pixels
+high with I<ch> channels if and only if that image is within the image
+file limits.
+
+Returns NULL on failure, due to exceeding the image file limits or
+running out of memory allocating the image surface.
+
+
+=for comment
+From: File iminline.h
+
+
+=back
+
 =head2 Files
 
 =over
@@ -1502,6 +1587,41 @@ Always C<NUL> terminates the buffer.
 =for comment
 From: File iolayer.c
 
+=item i_io_is_buffered()
+
+Returns true if the I/O layer object is buffered.
+
+
+=for comment
+From: File iolayer.c
+
+=item i_io_mmap()
+
+If the I/O object allows it, return the address and size of the data.
+For C<fd> objects this will attempt to mmap() the file into memory.
+
+The memory may not be written to.
+
+  const void *p;
+  size_t size;
+  if (i_io_mmap(io, &p, &size)) {
+    i_io_munmap(p);
+  }
+
+
+=for comment
+From: File iolayer.c
+
+=item i_io_munmap()
+
+Remove the memory mapping created by i_io_mmap().
+
+  i_io_munmap(io);
+
+
+=for comment
+From: File iolayer.c
+
 =item i_io_peekc(ig)
 
 Read the next character from the stream without advancing the stream.
@@ -1552,6 +1672,51 @@ Write a single character to a buffered I/O stream.
 =for comment
 From: File iolayer.c
 
+=item i_io_raw_close()
+
+Raw close an I/O layer object.  This will not flush any buffered data.
+
+  int result = i_io_raw_close(io)
+
+
+=for comment
+From: File iolayer.c
+
+=item i_io_raw_read()
+
+Raw read from an I/O layer object.  This does not mix well with the
+buffer I/O functions.
+
+  char buf[SIZE];
+  ssize_t rd_size = i_io_raw_read(io, buf, SIZE);
+
+
+=for comment
+From: File iolayer.c
+
+=item i_io_raw_seek()
+
+Raw seek in an I/O layer object.  This does not mix well with the
+buffer I/O functions.
+
+  off_t pos = i_io_raw_seek(io, offset, seek_type);
+
+
+=for comment
+From: File iolayer.c
+
+=item i_io_raw_write()
+
+Raw write to an I/O layer object.  This does not mix well with the
+buffer I/O functions.
+
+  char data[SIZE] = "...";
+  ssize_t wr_size = i_io_raw_write(io, buf, SIZE);
+
+
+=for comment
+From: File iolayer.c
+
 =item i_io_read(io, buffer, size)
 
 Read up to C<size> bytes from the stream C<io> into C<buffer>.
@@ -1594,6 +1759,16 @@ unbuffered.
 
 Returns true on success.  This may fail if any buffered output cannot
 be flushed.
+
+
+=for comment
+From: File iolayer.c
+
+=item i_io_type()
+
+Return the type of an I/O layer object.
+
+  int type = i_io_type(io);
 
 
 =for comment
@@ -1767,7 +1942,10 @@ X<im_img_16_new API>X<i_img_16_new API>
 
 Create a new 16-bit/sample image.
 
-Returns the image on success, or NULL on failure.
+Returns the image on success.
+
+Returns NULL on failure, typically due to running out of memory
+allocating the image surface.
 
 Also callable as C<i_img_16_new(x, y, ch)>
 
@@ -1781,8 +1959,11 @@ X<im_img_8_new API>X<i_img_8_new API>
   i_img *img = im_img_8_new(aIMCTX, width, height, channels);
   i_img *img = i_img_8_new(width, height, channels);
 
-Creates a new image object I<x> pixels wide, and I<y> pixels high with
-I<ch> channels.
+Creates a new 8-bit per sample image object I<x> pixels wide, and I<y>
+pixels high with I<ch> channels.
+
+Returns NULL on failure, typically due to running out of memory
+allocating the image surface.
 
 
 =for comment
@@ -1797,6 +1978,9 @@ X<im_img_double_new API>X<i_img_double_new API>
 Creates a new double per sample image.
 
 Also callable as C<i_img_double_new(width, height, channels)>.
+
+Returns NULL on failure, typically due to running out of memory
+allocating the image surface.
 
 
 =for comment
@@ -2745,11 +2929,31 @@ will change:
 
 =item *
 
+B<i_io_size>
+
+=item *
+
+B<im_io_new_cb>
+
+=item *
+
 B<im_lhead>
 
 =item *
 
 B<im_loog>
+
+=item *
+
+B<im_mult_overflow2>
+
+=item *
+
+B<im_mult_overflow3>
+
+=item *
+
+B<im_mult_overflow4>
 
 =item *
 

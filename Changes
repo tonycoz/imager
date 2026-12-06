@@ -11,6 +11,7 @@ Imager release history.  Older releases can be found in Changes.old
      file has less than the maximum number of pages checked (page 9
      or 10th page)
  - add extra logging to file limit checks
+ - document the new file limit image creation APIs in APIRef
 
  - BMP/PNM/TGA/JPEG:
    - only succeed reading page zero.  Previously these would ignore
