@@ -15,7 +15,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6
       - name: setup non-threaded perl
-        uses: shogo82148/actions-setup-perl@v1
+        uses: shogo82148/actions-setup-perl@v1.44.6
         with:
           multi-thread: false
       - name: configure

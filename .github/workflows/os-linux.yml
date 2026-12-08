@@ -20,7 +20,7 @@ jobs:
           packages: build-essential libtiff-dev libpng-dev libgif-dev libfreetype6-dev libjpeg-dev aspell
           version: os-linux
       - name: Set up perl
-        uses: shogo82148/actions-setup-perl@v1.41.1
+        uses: shogo82148/actions-setup-perl@v1.44.6
         with:
           perl-version: '5'
           multi-thread: true

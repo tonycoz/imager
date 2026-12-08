@@ -16,7 +16,9 @@ jobs:
           - id: ubuntu-latest
             label: Linux
         perl-version:
-          - '5.42'
+          - '5.44'
+          - '5.38'
+          - '5.32'
           - '5.26'
           - '5.18'
           - '5.12'
@@ -35,7 +37,7 @@ jobs:
         with:
           path: imager
       - name: Set up perl
-        uses: shogo82148/actions-setup-perl@v1.41.1
+        uses: shogo82148/actions-setup-perl@v1.44.6
         with:
           perl-version: ${{ matrix.perl-version }}
           multi-thread: ${{ matrix.threads.enable }}
