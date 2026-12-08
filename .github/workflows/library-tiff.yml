@@ -26,7 +26,20 @@ jobs:
         with:
           packages: build-essential automake autoconf libtool m4 git yasm pkgconf libjpeg-turbo8-dev libwebp-dev liblerc-dev
           version: library-tiff
+      - name: variables
+        run: |
+            export INSTALL_PATH="$(realpath local)"
+            echo "INSTALL_PATH=$INSTALL_PATH" >>$GITHUB_ENV
+            export PKG_CONFIG_PATH="$INSTALL_PATH/lib/pkgconfig"
+            echo "PKG_CONFIG_PATH=$PKG_CONFIG_PATH" >>$GITHUB_ENV
+      - name: cache libtiff
+        id: cache-libtiff
+        uses: actions/cache@v5
+        with:
+          path: local
+          key: libtiff-${{ matrix.LIBTIFF_RELEASE }}-v1
       - name: install libtiff
+        if: steps.cache-libtiff.outputs.cache-hit != 'true'
         run: |
             wget https://download.osgeo.org/libtiff/tiff-${{ matrix.LIBTIFF_RELEASE }}.tar.gz
             ls
@@ -34,30 +47,36 @@ jobs:
             ls
             cd tiff-${{ matrix.LIBTIFF_RELEASE }}
             mkdir ../tiffbuild
-            cmake -B ../tiffbuild -DCMAKE_POLICY_VERSION_MINIMUM=3.5 && cd ../tiffbuild && make && sudo make install
-            echo "LD_LIBRARY_PATH=$(pkg-config --variable=libdir libtiff-4)" >>$GITHUB_ENV
+            cmake -B ../tiffbuild -DCMAKE_POLICY_VERSION_MINIMUM=3.5 --install-prefix "$INSTALL_PATH" && cd ../tiffbuild && make && sudo make install
+      - name: libtiff environment
+        run: |
+            echo "$INSTALL_PATH/bin" >>$GITHUB_PATH
+            echo "LD_LIBRARY_PATH=$INSTALL_PATH/lib" >>$GITHUB_ENV
       - name: perl version
         run: |
           perl -v
           perl -V
       - name: checkout
         uses: actions/checkout@v6
+        with:
+          path: imager
       - name: Imager
         run: |
+          cd imager
           IM_ENABLE=none perl Makefile.PL
           HARNESS_OPTIONS=j3 make test
           sudo make install
       - name: configure
         run: |
-          cd TIFF
+          cd imager/TIFF
           perl Makefile.PL
       - name: build
         run: |
-            make -C TIFF -j2
+            make -C imager/TIFF -j2
       - name: test
         run: |
-            make -C TIFF test
+            make -C imager/TIFF test
       - name: codecs
         run: |
-            cd TIFF
+            cd imager/TIFF
             perl -Mblib -MImager::File::TIFF -E 'say "$_->{code}: $_->{description} ($_->{name})" for sort { $a->{code} <=> $b->{code} } Imager::File::TIFF->codecs'
