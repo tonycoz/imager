@@ -21,10 +21,13 @@ jobs:
           - "4.7.1"
           - "4.7.2"
     steps:
-      - name: install dependencies
+      - name: install packages
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.3
+        with:
+          packages: build-essential automake autoconf libtool m4 git yasm pkgconf libjpeg-turbo8-dev libwebp-dev liblerc-dev
+          version: library-tiff
+      - name: install libtiff
         run: |
-            sudo apt-get update ||:
-            sudo apt-get -y install build-essential automake autoconf libtool m4 git yasm pkgconf libjpeg-turbo8-dev libwebp-dev liblerc-dev
             wget https://download.osgeo.org/libtiff/tiff-${{ matrix.LIBTIFF_RELEASE }}.tar.gz
             ls
             tar xzf tiff-${{ matrix.LIBTIFF_RELEASE }}.tar.gz
