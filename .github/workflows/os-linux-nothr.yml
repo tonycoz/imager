@@ -12,18 +12,20 @@ jobs:
         run: |
             sudo apt-get update ||:
             sudo apt-get -y install build-essential libtiff-dev libpng-dev libgif-dev libfreetype6-dev libjpeg-dev
-      - name: checkout
-        uses: actions/checkout@v6
       - name: setup non-threaded perl
         uses: shogo82148/actions-setup-perl@v1.44.6
         with:
           multi-thread: false
+      - name: checkout
+        uses: actions/checkout@v6
+        with:
+          path: imager
       - name: configure
         run: |
-          perl Makefile.PL
+          cd imager && perl Makefile.PL OPTIMIZE="-Wall -Wextra -Werror -O3 -g"
       - name: build
         run: |
-            make -j2
+          cd imager && make -j2
       - name: test
         run: |
-            HARNESS_OPTIONS=j2 IMAGER_AUTHOR_TESTING=1 IMAGER_RISKY_TESTS=1 make test
+          cd imager && HARNESS_OPTIONS=j2 IMAGER_AUTHOR_TESTING=1 IMAGER_RISKY_TESTS=1 make test
